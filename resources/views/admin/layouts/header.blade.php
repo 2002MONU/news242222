@@ -220,10 +220,24 @@
                                 </span>
                             </a>
                         </li>
+                         <li class=" {{ request()->routeIs('grand-sports.*') ? 'current-page' : '' }}">
+                            <a href="{{ route('grand-sports.index') }}">
+                                <i class="ri-projector-fill"></i>
+                                <span class="menu-text">Grand Sports
+                                </span>
+                            </a>
+                        </li>
                          <li class=" {{ request()->routeIs('health-news.*') ? 'current-page' : '' }}">
                             <a href="{{ route('health-news.index') }}">
                                 <i class="ri-projector-fill"></i>
                                 <span class="menu-text">Health News
+                                </span>
+                            </a>
+                        </li>
+                         <li class=" {{ request()->routeIs('health-tools.*') ? 'current-page' : '' }}">
+                            <a href="{{ route('health-tools.index') }}">
+                                <i class="ri-projector-fill"></i>
+                                <span class="menu-text">Health Tools
                                 </span>
                             </a>
                         </li>

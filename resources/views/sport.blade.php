@@ -43,7 +43,9 @@
                     <div class="bg-white rounded-lg shadow hover:shadow-lg transition p-0">
                         <img src="{{ $item->image_url ?? ($item->image ? asset('storage/' . $item->image) : 'https://24hnews.via-theme.com/img/sport_800x400-image01.jpg') }}" alt="{{ $item->title }}" class="rounded-t-lg w-full h-48 object-cover" loading="lazy">
                         <div class="p-4">
-                            <h2 class="text-lg font-semibold text-red-600 hover:underline">{{ $item->title }}</h2>
+                            <a href="{{ route('details', $item->slug ?? $item->id) }}" class="hover:text-red-600">
+                                <h2 class="text-lg font-semibold text-red-600 hover:underline transition">{{ $item->title }}</h2>
+                            </a>
                             <p class="text-gray-700 text-sm mt-2">{{ Str::limit($item->description, 140) }}</p>
                         </div>
                     </div>
@@ -211,6 +213,37 @@
 
             <!-- Grid of sports cards -->
             <div class="grid md:grid-cols-2 gap-6">
+                @php
+                    $isDynamicGrandSports = isset($grandSports) && $grandSports instanceof Illuminate\Support\Collection && $grandSports->isNotEmpty();
+                @endphp
+                
+                @if ($isDynamicGrandSports)
+                    @foreach ($grandSports->take(6) as $index => $item)
+                    <div class="bg-white shadow rounded overflow-hidden">
+                        <img src="{{ $item->image_url ?? ($item->image ? asset('storage/' . $item->image) : 'https://24hnews.via-theme.com/img/sport_800x400-image01.jpg') }}" alt="{{ $item->title }}" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded">{{ strtoupper($item->heading ?? 'GRAND SPORT') }}</span>
+                            <a href="{{ route('details', $item->slug ?? $item->id) }}" class="hover:text-red-600">
+                                <h3 class="mt-3 text-lg font-bold hover:text-red-600 transition">{{ $item->title }}</h3>
+                            </a>
+                            <p class="text-gray-600 text-sm mt-2">{{ Str::limit($item->description, 120) }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                @elseif ($isDynamicSports)
+                    @foreach ($sportNews->skip(6)->take(6) as $index => $item)
+                    <div class="bg-white shadow rounded overflow-hidden">
+                        <img src="{{ $item->image_url ?? ($item->image ? asset('storage/' . $item->image) : 'https://24hnews.via-theme.com/img/sport_800x400-image01.jpg') }}" alt="{{ $item->title }}" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded">{{ strtoupper($item->heading ?? 'SPORT') }}</span>
+                            <a href="{{ route('details', $item->slug ?? $item->id) }}" class="hover:text-red-600">
+                                <h3 class="mt-3 text-lg font-bold hover:text-red-600 transition">{{ $item->title }}</h3>
+                            </a>
+                            <p class="text-gray-600 text-sm mt-2">{{ Str::limit($item->description, 120) }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                @else
                 <!-- Card 1 -->
                 <div class="bg-white shadow rounded overflow-hidden">
                     <img src="https://24hnews.via-theme.com/img/sport_800x400-image01.jpg" alt="" class="w-full h-40 object-cover">
@@ -270,6 +303,7 @@
                         <p class="text-gray-600 text-sm mt-2">One minute they were slugging it out in one of the most exciting finishes...</p>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
 

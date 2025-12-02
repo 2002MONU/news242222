@@ -145,13 +145,13 @@
                             {{-- If it has subcategories → parent is clickable to toggle dropdown --}}
                             @if($nav->activeCategories->isNotEmpty())
                                 <span class="dropdown-toggle px-3 py-3 block text-white cursor-pointer" aria-expanded="false">
-                                    {{ $nav->name }}
+                                   <a class="hover:bg-red-700  block">{{ strtoupper($nav->name) }}</a> 
                                 </span>
                             @else
                                 {{-- If NO subcategories → parent IS clickable --}}
                                 <a class="hover:bg-red-700 px-3 py-3 block text-white"
                                     href="{{ route('more', ['slug' => $nav->slug ?? $nav->id]) }}">
-                                    {{ $nav->name }}
+                                    {{ strtoupper($nav->name) }}
                                 </a>
                             @endif
 
@@ -173,7 +173,7 @@
                                     <li>
                                         <a href="{{ route('more', ['slug' => $cat->name ?? $cat->id]) }}"
                                             class="block px-4 py-2 hover:bg-red-600 hover:text-white">
-                                            {{ $cat->name }}
+                                            {{ strtoupper($cat->name) }}
                                         </a>
                                     </li>
                                 @endforeach

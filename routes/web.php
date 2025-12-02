@@ -18,6 +18,8 @@ use App\Http\Controllers\Admin\ReThinkingController;
 use App\Http\Controllers\Admin\SportNewsController;
 use App\Http\Controllers\Admin\HealthNewsController;
 use App\Http\Controllers\Admin\SchoolReportController;
+use App\Http\Controllers\Admin\GrandSportsController;
+use App\Http\Controllers\Admin\HealthToolController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
 
@@ -53,6 +55,8 @@ Route::get('/pages', function () {
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
+
+Route::get('/currency-converter', [App\Http\Controllers\CurrencyController::class, 'index'])->name('currency');
 
 Route::get('/mega-menu', function () {
     return view('mega');
@@ -95,7 +99,9 @@ Route::prefix('admin')->group(function () {
         Route::resource('/re-thinking', ReThinkingController::class);
         Route::resource('/sport-news', SportNewsController::class);
         Route::resource('/health-news', HealthNewsController::class);
+        Route::resource('/health-tools', HealthToolController::class);
         Route::resource('/school-reports', SchoolReportController::class);
+        Route::resource('/grand-sports', GrandSportsController::class);
         Route::resource('/headlines', HeadlineController::class);
         Route::resource('/travel', TravelController::class);
         Route::resource('/art-entertaiments', \App\Http\Controllers\Admin\ArtEntertaimentController::class);

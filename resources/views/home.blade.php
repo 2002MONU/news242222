@@ -983,31 +983,111 @@
         <div class="bg-gray-100 border rounded-lg shadow-sm">
             <div class="bg-gray-800 text-white text-center py-2 font-semibold">CURRENCY CONVERTER</div>
             <div class="p-4">
-                <label class="block text-gray-700 font-medium mb-1">Amount:</label>
-                <input type="number" placeholder="Enter amount" class="w-full border rounded px-3 py-2 mb-3 focus:ring focus:ring-blue-300">
-
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="w-1/2">
-                        <label class="block text-gray-700 text-sm">From:</label>
-                        <select class="w-full border rounded px-2 py-2">
-                            <option>USD</option>
-                            <option>EUR</option>
-                            <option>INR</option>
-                        </select>
+                <form id="homeCurrencyConverter" class="space-y-3">
+                    <div>
+                        <label class="block text-gray-700 font-medium text-sm mb-1">Amount:</label>
+                        <input type="number" id="convertAmount" value="1" step="0.01" min="0"
+                               class="w-full border rounded px-3 py-2 text-sm focus:ring focus:ring-blue-300"
+                               placeholder="Enter amount" required>
                     </div>
-                    <div class="w-1/2">
-                        <label class="block text-gray-700 text-sm">To:</label>
-                        <select class="w-full border rounded px-2 py-2">
-                            <option>INR</option>
-                            <option>USD</option>
-                            <option>EUR</option>
-                        </select>
-                    </div>
-                </div>
 
-                <button class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700">CONVERT</button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-gray-700 text-xs mb-1">From:</label>
+                            <select id="convertFrom" class="w-full border rounded px-2 py-2 text-sm">
+                                <option value="USD" selected>USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="INR">INR</option>
+                                <option value="JPY">JPY</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                                <option value="CHF">CHF</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-xs mb-1">To:</label>
+                            <select id="convertTo" class="w-full border rounded px-2 py-2 text-sm">
+                                <option value="INR" selected>INR</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="JPY">JPY</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                                <option value="CHF">CHF</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" id="convertBtn" 
+                            class="w-full bg-red-600 text-white py-2 rounded text-sm hover:bg-red-700">
+                        CONVERT
+                    </button>
+                    
+                    <!-- Conversion Result Display -->
+                    <div id="conversionResult" class="hidden mt-3 p-3 bg-green-50 border border-green-200 rounded text-sm">
+                        <div class="font-semibold text-green-800">Result:</div>
+                        <div id="resultText" class="text-green-700 mt-1"></div>
+                        <div id="exchangeRate" class="text-green-600 text-xs mt-1"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="{{ route('currency') }}" class="text-blue-600 hover:text-blue-800 text-xs">
+                            Full Converter
+                        </a>
+                    </div>
+                </form>
             </div>
         </div>
+
+        <script>
+        document.getElementById('convertBtn').addEventListener('click', function() {
+            const amount = document.getElementById('convertAmount').value;
+            const from = document.getElementById('convertFrom').value;
+            const to = document.getElementById('convertTo').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            // Fetch exchange rates and convert
+            fetch('https://api.exchangerate-api.com/v4/latest/USD')
+                .then(response => response.json())
+                .then(data => {
+                    const usdToFrom = data.rates[from];
+                    const usdToTo = data.rates[to];
+                    
+                    if (usdToFrom && usdToTo) {
+                        // Convert amount to USD first, then to target currency
+                        const amountInUSD = amount / usdToFrom;
+                        const converted = amountInUSD * usdToTo;
+                        const rate = converted / amount;
+                        
+                        // Display result
+                        document.getElementById('resultText').textContent = 
+                            `${amount} ${from} = ${converted.toFixed(2)} ${to}`;
+                        document.getElementById('exchangeRate').textContent = 
+                            `Exchange rate: 1 ${from} = ${rate.toFixed(4)} ${to}`;
+                        document.getElementById('conversionResult').classList.remove('hidden');
+                    } else {
+                        alert('Exchange rate not available for selected currencies.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Unable to fetch exchange rates. Please try again later.');
+                });
+        });
+        
+        // Convert on Enter key press
+        document.getElementById('convertAmount').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('convertBtn').click();
+            }
+        });
+        </script>
     </aside>
 </div>
 </section>
@@ -1064,26 +1144,136 @@
 
     <!-- Right Section: Calendar + Newsletter -->
     <aside class="space-y-6">
-        <!-- Calendar -->
+        <!-- Dynamic Calendar -->
         <div class="bg-gray-100 border rounded-lg shadow-sm">
             <div class="bg-red-600 text-white text-center py-2 font-semibold flex justify-between items-center px-3">
-                <button class="text-white text-lg">&lt;</button>
-                <span>OCTOBER 2025</span>
-                <button class="text-white text-lg">&gt;</button>
+                <button id="prevMonth" class="text-white text-lg hover:bg-red-700 rounded px-2">&lt;</button>
+                <span id="currentMonth">Loading...</span>
+                <button id="nextMonth" class="text-white text-lg hover:bg-red-700 rounded px-2">&gt;</button>
             </div>
             <div class="p-4 text-center">
                 <div class="grid grid-cols-7 text-xs font-semibold text-gray-600 mb-2">
                     <span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
                 </div>
-                <div class="grid grid-cols-7 gap-1 text-sm">
-                    <span class="text-gray-400">28</span><span class="text-gray-400">29</span><span class="text-gray-400">30</span><span>1</span><span>2</span><span>3</span><span>4</span>
-                    <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
-                    <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span class="bg-red-600 text-white rounded">18</span><span>19</span>
-                    <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
-                    <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="text-gray-400">1</span><span class="text-gray-400">2</span>
+                <div id="calendarDays" class="grid grid-cols-7 gap-1 text-sm">
+                    <!-- Calendar days will be generated by JavaScript -->
                 </div>
             </div>
         </div>
+
+        <script>
+        class DynamicCalendar {
+            constructor() {
+                this.currentDate = new Date();
+                this.today = new Date();
+                this.render();
+                this.bindEvents();
+            }
+
+            bindEvents() {
+                document.getElementById('prevMonth').addEventListener('click', () => {
+                    this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+                    this.render();
+                });
+
+                document.getElementById('nextMonth').addEventListener('click', () => {
+                    this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+                    this.render();
+                });
+            }
+
+            render() {
+                const year = this.currentDate.getFullYear();
+                const month = this.currentDate.getMonth();
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const today = this.today;
+
+                // Update month header
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"];
+                document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+
+                // Generate calendar days
+                const calendarContainer = document.getElementById('calendarDays');
+                calendarContainer.innerHTML = '';
+
+                // Add previous month's trailing days
+                const prevMonthDays = new Date(year, month, 0).getDate();
+                for (let i = firstDay - 1; i >= 0; i--) {
+                    const daySpan = document.createElement('span');
+                    daySpan.className = 'text-gray-400';
+                    daySpan.textContent = prevMonthDays - i;
+                    calendarContainer.appendChild(daySpan);
+                }
+
+                // Add current month's days
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const daySpan = document.createElement('span');
+                    
+                    // Check if this is today
+                    if (year === today.getFullYear() && 
+                        month === today.getMonth() && 
+                        day === today.getDate()) {
+                        daySpan.className = 'bg-red-600 text-white rounded cursor-pointer hover:bg-red-700';
+                    } else {
+                        daySpan.className = 'hover:bg-gray-200 cursor-pointer rounded';
+                    }
+                    
+                    daySpan.textContent = day;
+                    daySpan.title = `${day} ${monthNames[month]} ${year}`;
+                    
+                    // Add click event for date selection
+                    daySpan.addEventListener('click', () => {
+                        this.selectDate(day, month, year);
+                    });
+                    
+                    calendarContainer.appendChild(daySpan);
+                }
+
+                // Add next month's leading days
+                const totalCells = firstDay + daysInMonth;
+                const remainingCells = totalCells % 7;
+                if (remainingCells !== 0) {
+                    for (let day = 1; day <= 7 - remainingCells; day++) {
+                        const daySpan = document.createElement('span');
+                        daySpan.className = 'text-gray-400';
+                        daySpan.textContent = day;
+                        calendarContainer.appendChild(daySpan);
+                    }
+                }
+            }
+
+            selectDate(day, month, year) {
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"];
+                
+                // Remove previous selection
+                const allDays = document.querySelectorAll('#calendarDays span');
+                allDays.forEach(span => {
+                    if (span.classList.contains('bg-blue-500')) {
+                        span.classList.remove('bg-blue-500', 'text-white');
+                    }
+                });
+
+                // Highlight selected date
+                const selectedSpan = Array.from(allDays).find(span => 
+                    span.textContent == day && !span.classList.contains('text-gray-400')
+                );
+                if (selectedSpan) {
+                    selectedSpan.classList.add('bg-blue-500', 'text-white');
+                }
+
+                // You can add additional functionality here, like showing events for the selected date
+                console.log(`Selected: ${day} ${monthNames[month]} ${year}`);
+            }
+        }
+
+        // Initialize calendar when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new DynamicCalendar();
+        });
+        </script>
 
         <!-- Newsletter -->
         <div class="bg-gray-100 border rounded-lg shadow-sm p-4">

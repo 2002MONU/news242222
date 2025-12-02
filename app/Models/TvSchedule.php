@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class TvSchedule extends Model
 {
@@ -15,4 +16,16 @@ class TvSchedule extends Model
     protected $casts = [
         'status' => 'boolean'
     ];
+
+    public function getImageUrlAttribute()
+    {
+        if (empty($this->image)) {
+            return null;
+        }
+        $img = $this->image;
+        if (Str::startsWith($img, ['http://', 'https://', '/'])) {
+            return $img;
+        }
+        return asset('storage/' . $img);
+    }
 }

@@ -21,55 +21,100 @@
 <br><br> 
 <section class="bg-gray-100 py-6">
     <!-- Breaking News Banner -->
+    @if(isset($breakings) && $breakings->count() > 0)
     <div class="bg-gray-200 flex items-center px-4 py-2 mb-6 shadow-sm">
         <span class="bg-blue-500 text-white font-bold px-3 py-1 mr-3">BREAKING NEWS</span>
         <p class="text-gray-800 font-medium">
-            <span class="text-black font-semibold">Politics:</span> We see momentous or informative events that are relevant to a wide audience.
+            <span class="text-black font-semibold">{{ $breakings->first()->title ?? 'Breaking' }}:</span> {{ $breakings->first()->description ?? 'Latest breaking news updates' }}
         </p>
     </div>
+    @endif
 
-    <!-- Asia Section -->
+    <!-- Health News Section -->
+    @if(isset($healthNews) && $healthNews->count() > 0)
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 px-4">
-
+        @foreach($healthNews->take(4) as $index => $news)
+        @if($index == 0)
         <!-- Left Large Image -->
         <div class="relative md:col-span-1">
-            <img src="https://24hnews.via-theme.com/img/health_slider-image05.jpg" alt="Asia Landscape" class="w-full h-80 object-cover rounded-lg shadow-md">
-            <span class="absolute bottom-3 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded">HOUSING AND PHYSICAL DISABILITY</span>
-            <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                ASIA: TOKYO, JAPAN (37,126,000) (2012)
-            </div>
+            <a href="{{ route('details', $news->slug ?? $news->id) }}">
+                <img src="{{ $news->image ? asset('storage/' . $news->image) : 'https://24hnews.via-theme.com/img/health_slider-image05.jpg' }}" 
+                     alt="{{ $news->title }}" class="w-full h-80 object-cover rounded-lg shadow-md hover:opacity-90 transition-opacity">
+                <!-- <span class="absolute bottom-3 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded">{{ $news->priority ?? 'HEALTH' }}</span> -->
+                <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                    {{ Str::limit($news->title, 50) }}
+                </div>
+            </a>
         </div>
-
+        @elseif($index == 1)
         <!-- Middle Image -->
         <div class="relative md:col-span-1">
-            <img src="https://24hnews.via-theme.com/img/health_slider-image02.jpg" alt="Asia People" class="w-full h-80 object-cover rounded-lg shadow-md">
-            <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded">DENTISTRY</span>
+            <a href="{{ route('details', $news->slug ?? $news->id) }}">
+                <img src="{{ $news->image ? asset('storage/' . $news->image) : 'https://24hnews.via-theme.com/img/health_slider-image02.jpg' }}" 
+                     alt="{{ $news->title }}" class="w-full h-80 object-cover rounded-lg shadow-md hover:opacity-90 transition-opacity">
+                <!-- <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded">{{ $news->priority ?? 'HEALTH' }}</span> -->
+                <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                    {{ Str::limit($news->title, 50) }}
+                </div>
+            </a>
+        </div>
+        @else
+        <!-- Right Side Small Grid -->
+        @if($index == 2)
+        <div class="grid grid-rows-2 gap-6">
+        @endif
+            <!-- Top/Right Items -->
+            <div class="relative">
+                <a href="{{ route('details', $news->slug ?? $news->id) }}">
+                    <img src="{{ $news->image ? asset('storage/' . $news->image) : 'https://24hnews.via-theme.com/img/health_slider-image07.jpg' }}" 
+                         alt="{{ $news->title }}" class="w-full h-36 object-cover rounded-lg shadow-md hover:opacity-90 transition-opacity">
+                    <!-- <span class="absolute top-3 left-3 bg-orange-600 text-white text-xs font-semibold px-3 py-1 rounded">{{ $news->priority ?? 'HEALTH' }}</span> -->
+                    <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                        {{ Str::limit($news->title, 40) }}
+                    </div>
+                </a>
+            </div>
+        @if($loop->last)
+        </div>
+        @endif
+        @endif
+        @endforeach
+    </div>
+    @else
+    <!-- Fallback content when no news available -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 px-4">
+        <div class="relative md:col-span-1">
+            <img src="https://24hnews.via-theme.com/img/health_slider-image05.jpg" alt="Health News" class="w-full h-80 object-cover rounded-lg shadow-md">
+            <span class="absolute bottom-3 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded">HEALTH NEWS</span>
             <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                JAPAN'S FEUDAL OF A RULING CLASS
+                Latest Health Updates Coming Soon
             </div>
         </div>
-
-        <!-- Right Side Small Grid -->
+        <div class="relative md:col-span-1">
+            <img src="https://24hnews.via-theme.com/img/health_slider-image02.jpg" alt="Health News" class="w-full h-80 object-cover rounded-lg shadow-md">
+            <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded">HEALTH</span>
+            <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                Medical News Updates
+            </div>
+        </div>
         <div class="grid grid-rows-2 gap-6">
-            <!-- Top Right -->
             <div class="relative">
-                <img src="https://24hnews.via-theme.com/img/health_slider-image07.jpg" alt="Asia Animals" class="w-full h-36 object-cover rounded-lg shadow-md">
-                <span class="absolute top-3 left-3 bg-orange-600 text-white text-xs font-semibold px-3 py-1 rounded">DIABITIS</span>
+                <img src="https://24hnews.via-theme.com/img/health_slider-image07.jpg" alt="Health" class="w-full h-36 object-cover rounded-lg shadow-md">
+                <span class="absolute top-3 left-3 bg-orange-600 text-white text-xs font-semibold px-3 py-1 rounded">DIABETES</span>
                 <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                    THE RED PANDA, OR "FIREFOX," OR “LESSER PANDA”
+                    Health Information Hub
                 </div>
             </div>
-
-            <!-- Bottom Right -->
             <div class="relative">
-                <img src="https://24hnews.via-theme.com/img/index_slider-image12.jpg" alt="Asian Food" class="w-full h-36 object-cover rounded-lg shadow-md">
-                <span class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-semibold px-3 py-1 rounded">ASIAN FOOD</span>
+                <img src="https://24hnews.via-theme.com/img/index_slider-image12.jpg" alt="Nutrition" class="w-full h-36 object-cover rounded-lg shadow-md">
+                <span class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-semibold px-3 py-1 rounded">NUTRITION</span>
                 <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                    VEGETARIAN RECIPES - ASIAN PASTA SALAD
+                    Nutrition and Wellness
                 </div>
             </div>
         </div>
     </div>
+    @endif
 </section>
 
 <section class="bg-gray-100 py-10">
@@ -84,7 +129,32 @@
 
         <!-- Grid Section -->
         <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            <!-- Left Top -->
+            @forelse($healthTools as $tool)
+            <div class="grid grid-cols-2 gap-4 bg-white shadow rounded overflow-hidden">
+                <div class="relative">
+                    <img src="{{ $tool->image ? asset('storage/' . $tool->image) : 'https://24hnews.via-theme.com/img/health_800x400-image01.jpg' }}" 
+                         alt="{{ $tool->title }}" class="h-full w-full object-cover">
+                    <span class="absolute bottom-2 left-2 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded">
+                        {{ $tool->category ?? 'HEALTH' }}
+                    </span>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold mb-2">{{ $tool->title }}</h3>
+                    @if($tool->links && count($tool->links) > 0)
+                        <ul class="space-y-1 text-gray-600 text-sm">
+                            @foreach($tool->links as $link)
+                                <li><a href="{{ $link['url'] }}" class="hover:text-blue-600">{{ $link['name'] }}</a></li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <ul class="space-y-1 text-gray-600 text-sm">
+                            <li>No links available</li>
+                        </ul>
+                    @endif
+                </div>
+            </div>
+            @empty
+            <!-- Fallback content when no tools are available -->
             <div class="grid grid-cols-2 gap-4 bg-white shadow rounded overflow-hidden">
                 <div class="relative">
                     <img src="https://24hnews.via-theme.com/img/health_800x400-image01.jpg" alt="" class="h-full w-full object-cover">
@@ -101,7 +171,6 @@
                 </div>
             </div>
 
-            <!-- Right Top -->
             <div class="grid grid-cols-2 gap-4 bg-white shadow rounded overflow-hidden">
                 <div class="relative">
                     <img src="https://24hnews.via-theme.com/img/health_800x400-image04.jpg" alt="" class="h-full w-full object-cover">
@@ -111,14 +180,13 @@
                     <h3 class="text-lg font-bold mb-2">Our Services</h3>
                     <ul class="space-y-1 text-gray-600 text-sm">
                         <li><a href="#" class="hover:text-blue-600">Emergency Services</a></li>
-                        <li><a href="#" class="hover:text-blue-600">Women & Children’s Center</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Women & Children's Center</a></li>
                         <li><a href="#" class="hover:text-blue-600">Heart and Vascular Center</a></li>
                         <li><a href="#" class="hover:text-blue-600">Digestive & Gastroenterology</a></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Left Bottom -->
             <div class="grid grid-cols-2 gap-4 bg-white shadow rounded overflow-hidden">
                 <div class="relative">
                     <img src="https://24hnews.via-theme.com/img/health_800x400-image02.jpg" alt="" class="h-full w-full object-cover">
@@ -135,7 +203,6 @@
                 </div>
             </div>
 
-            <!-- Right Bottom -->
             <div class="grid grid-cols-2 gap-4 bg-white shadow rounded overflow-hidden">
                 <div class="relative">
                     <img src="https://24hnews.via-theme.com/img/health_800x400-image05.jpg" alt="" class="h-full w-full object-cover">
@@ -151,6 +218,7 @@
                     </ul>
                 </div>
             </div>
+            @endforelse
         </div>
     </div>
 </section>

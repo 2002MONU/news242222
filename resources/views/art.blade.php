@@ -49,57 +49,73 @@
 
         <!-- Left Card -->
         @php($card1 = $topCards->get(0))
+        @if($card1)
         <div class="relative">
-              <img src="{{ $imageFrom($card1, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image05.jpg') }}"
-                  alt="{{ $card1->title ?? 'Latest News' }}" class="w-full h-72 object-cover rounded-lg shadow-md" loading="lazy">
-            <span class="absolute top-3 left-3 bg-green-600 text-white text-xs font-semibold px-3 py-1 rounded">
-                {{ strtoupper($card1->heading ?? 'THEATER NEWS') }}
-            </span>
-            <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                {{ $card1->title ?? 'NATIONALLY, POOLS ARE EXPECTED TO REOPEN BY SUMMER' }}
-            </div>
+            <a href="{{ route('details', $card1->slug ?? $card1->id) }}" class="block hover:opacity-90 transition-opacity">
+                <img src="{{ $imageFrom($card1, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image05.jpg') }}"
+                    alt="{{ $card1->title ?? 'Latest News' }}" class="w-full h-72 object-cover rounded-lg shadow-md" loading="lazy">
+                <span class="absolute top-3 left-3 bg-green-600 text-white text-xs font-semibold px-3 py-1 rounded">
+                    {{ strtoupper($card1->heading ?? 'THEATER NEWS') }}
+                </span>
+                <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                    {{ $card1->title ?? 'NATIONALLY, POOLS ARE EXPECTED TO REOPEN BY SUMMER' }}
+                </div>
+            </a>
         </div>
+        @endif
 
         <!-- Middle Card -->
         @php($card2 = $topCards->get(1))
+        @if($card2)
         <div class="relative">
-              <img src="{{ $imageFrom($card2, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image06.jpg') }}"
-                  alt="{{ $card2->title ?? 'Around The World' }}" class="w-full h-72 object-cover rounded-lg shadow-md" loading="lazy">
-            <span class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-semibold px-3 py-1 rounded">
-                {{ strtoupper($card2->heading ?? 'BALLET NEWS') }}
-            </span>
-            <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                {{ $card2->title ?? 'LATEST FIREFIGHTING NEWS AND HEADLINES FROM AROUND THE WORLD' }}
-            </div>
+            <a href="{{ route('details', $card2->slug ?? $card2->id) }}" class="block hover:opacity-90 transition-opacity">
+                <img src="{{ $imageFrom($card2, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image06.jpg') }}"
+                    alt="{{ $card2->title ?? 'Around The World' }}" class="w-full h-72 object-cover rounded-lg shadow-md" loading="lazy">
+                <span class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-semibold px-3 py-1 rounded">
+                    {{ strtoupper($card2->heading ?? 'BALLET NEWS') }}
+                </span>
+                <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                    {{ $card2->title ?? 'LATEST FIREFIGHTING NEWS AND HEADLINES FROM AROUND THE WORLD' }}
+                </div>
+            </a>
         </div>
+        @endif
 
         <!-- Right Column (2 stacked small cards) -->
         <div class="grid grid-rows-2 gap-6">
             <!-- Top Right -->
             @php($card3 = $topCards->get(2))
+            @if($card3)
             <div class="relative">
-                 <img src="{{ $imageFrom($card3, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image07.jpg') }}"
-                     alt="{{ $card3->title ?? 'Headlines' }}" class="w-full h-36 object-cover rounded-lg shadow-md" loading="lazy">
-                <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded">
-                    {{ strtoupper($card3->heading ?? 'OPERA NEWS') }}
-                </span>
-                <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                    {{ $card3->title ?? 'GET BREAKING NEWS FOR BLACK FRIDAY 2016 AROUND THE WORLD' }}
-                </div>
+                <a href="{{ route('details', $card3->slug ?? $card3->id) }}" class="block hover:opacity-90 transition-opacity">
+                    <img src="{{ $imageFrom($card3, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image07.jpg') }}"
+                        alt="{{ $card3->title ?? 'Headlines' }}" class="w-full h-36 object-cover rounded-lg shadow-md" loading="lazy">
+                    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded">
+                        {{ strtoupper($card3->heading ?? 'OPERA NEWS') }}
+                    </span>
+                    <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                        {{ $card3->title ?? 'GET BREAKING NEWS FOR BLACK FRIDAY 2016 AROUND THE WORLD' }}
+                    </div>
+                </a>
             </div>
+            @endif
 
             <!-- Bottom Right -->
             @php($card4 = $topCards->get(3))
+            @if($card4)
             <div class="relative">
-                 <img src="{{ $imageFrom($card4, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image04.jpg') }}"
-                     alt="{{ $card4->title ?? 'Environment' }}" class="w-full h-36 object-cover rounded-lg shadow-md" loading="lazy">
-                <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded">
-                    {{ strtoupper($card4->heading ?? 'STREET PERFORMANCE') }}
-                </span>
-                <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
-                    {{ $card4->title ?? 'THE HUMAN RACE HAVE NEVER BEEN UNDER SUCH PRESSURE' }}
-                </div>
+                <a href="{{ route('details', $card4->slug ?? $card4->id) }}" class="block hover:opacity-90 transition-opacity">
+                    <img src="{{ $imageFrom($card4, 'https://24hnews.via-theme.com/img/art-entertainment_slider-image04.jpg') }}"
+                        alt="{{ $card4->title ?? 'Environment' }}" class="w-full h-36 object-cover rounded-lg shadow-md" loading="lazy">
+                    <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded">
+                        {{ strtoupper($card4->heading ?? 'STREET PERFORMANCE') }}
+                    </span>
+                    <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white px-4 py-2 text-sm font-semibold rounded-b-lg">
+                        {{ $card4->title ?? 'THE HUMAN RACE HAVE NEVER BEEN UNDER SUCH PRESSURE' }}
+                    </div>
+                </a>
             </div>
+            @endif
         </div>
     </div>
 </section>
@@ -126,7 +142,9 @@
                     <img src="{{ $imageFrom($music, 'https://24hnews.via-theme.com/img/art-entertainment_800x400-image01.jpg') }}" alt="{{ $music->title ?? 'Music News' }}" class="w-full h-full object-cover" loading="lazy">
                 </figure>
                 <article class="p-5">
-                    <h2 class="text-lg font-semibold text-gray-900 hover:underline">{{ $music->title ?? 'Music & Opera News' }}</h2>
+                    <a href="{{ route('details', $music->slug ?? $music->id) }}" class="hover:text-red-600">
+                        <h2 class="text-lg font-semibold text-gray-900 hover:underline transition">{{ $music->title ?? 'Music & Opera News' }}</h2>
+                    </a>
                     <p class="text-sm text-gray-500 mt-1 flex items-center gap-1">
                         <span class="text-blue-600">📅 {{ optional($music->created_at)->format('M d, Y') ?? 'Dec 27, 2016' }}</span>
                         <span class="text-gray-600">{{ $music->heading ?? 'Music News LIVE: Summary' }}</span>
@@ -144,7 +162,9 @@
                     <img src="{{ $imageFrom($design, 'https://24hnews.via-theme.com/img/art-entertainment_800x400-image02.jpg') }}" alt="{{ $design->title ?? 'Art & Design' }}" class="w-full h-full object-cover" loading="lazy">
                 </figure>
                 <article class="p-5">
-                    <h2 class="text-lg font-semibold text-gray-900 hover:underline">{{ $design->title ?? 'Art & Design News' }}</h2>
+                    <a href="{{ route('details', $design->slug ?? $design->id) }}" class="hover:text-red-600">
+                        <h2 class="text-lg font-semibold text-gray-900 hover:underline transition">{{ $design->title ?? 'Art & Design News' }}</h2>
+                    </a>
                     <p class="text-sm text-gray-500 mt-1 flex items-center gap-1">
                         <span class="text-blue-600">📅 {{ optional($design->created_at)->format('M d, Y') ?? 'Dec 27, 2016' }}</span>
                         <span class="text-gray-600">{{ $design->heading ?? 'Brexit Casts Uncertainty on Art Market' }}</span>
@@ -165,32 +185,36 @@
             <section class="divide-y divide-gray-800">
                 @php($feedItems = $feedItems->isNotEmpty() ? $feedItems : $artEntertainments->take(5))
                 @forelse ($feedItems as $feed)
-                <article class="flex items-start gap-3 p-4 hover:bg-gray-800 transition">
-                    <figure>
-                        <img src="{{ $imageFrom($feed, 'https://24hnews.via-theme.com/img/art-entertainment_800x400-image01.jpg') }}" alt="{{ $feed->title }}" class="w-20 h-16 rounded object-cover" loading="lazy">
-                    </figure>
-                    <div>
-                        <h3 class="font-semibold text-sm">{{ $feed->title }}</h3>
-                        <p class="text-xs text-gray-300 mt-1">{{ $excerpt($feed->description, 80) }}</p>
-                    </div>
-                </article>
+                <a href="{{ route('details', $feed->slug ?? $feed->id) }}" class="block hover:bg-gray-800 transition">
+                    <article class="flex items-start gap-3 p-4">
+                        <figure>
+                            <img src="{{ $imageFrom($feed, 'https://24hnews.via-theme.com/img/art-entertainment_800x400-image01.jpg') }}" alt="{{ $feed->title }}" class="w-20 h-16 rounded object-cover" loading="lazy">
+                        </figure>
+                        <div>
+                            <h3 class="font-semibold text-sm hover:underline">{{ $feed->title }}</h3>
+                            <p class="text-xs text-gray-300 mt-1">{{ $excerpt($feed->description, 80) }}</p>
+                        </div>
+                    </article>
+                </a>
                 @empty
                 @foreach ([
-                    ['img'=>'https://24hnews.via-theme.com/img/art-entertainment_800x400-image01.jpg','title'=>'Opera','desc'=>'A stylish reinterpretation of the classic Wagner opera.'],
-                    ['img'=>'https://via.placeholder.com/100x70?text=Pop+Music','title'=>'Pop Music','desc'=>'Like the TV show this is your Life.'],
-                    ['img'=>'https://via.placeholder.com/100x70?text=Treasures','title'=>'National Treasures','desc'=>'Exhibition featuring nationally renowned artists.'],
-                    ['img'=>'https://via.placeholder.com/100x70?text=Flowers','title'=>'The Exhibition Flowers','desc'=>'Displays a selection of East Asian artists\' works.'],
-                    ['img'=>'https://via.placeholder.com/100x70?text=Traviata','title'=>'La Traviata','desc'=>'The famous Verdi opera performed live.']
+                    ['img'=>'https://24hnews.via-theme.com/img/art-entertainment_800x400-image01.jpg','title'=>'Opera','desc'=>'A stylish reinterpretation of the classic Wagner opera.','link'=>'#'],
+                    ['img'=>'https://via.placeholder.com/100x70?text=Pop+Music','title'=>'Pop Music','desc'=>'Like the TV show this is your Life.','link'=>'#'],
+                    ['img'=>'https://via.placeholder.com/100x70?text=Treasures','title'=>'National Treasures','desc'=>'Exhibition featuring nationally renowned artists.','link'=>'#'],
+                    ['img'=>'https://via.placeholder.com/100x70?text=Flowers','title'=>'The Exhibition Flowers','desc'=>'Displays a selection of East Asian artists\' works.','link'=>'#'],
+                    ['img'=>'https://via.placeholder.com/100x70?text=Traviata','title'=>'La Traviata','desc'=>'The famous Verdi opera performed live.','link'=>'#']
                 ] as $fallback)
-                <article class="flex items-start gap-3 p-4 hover:bg-gray-800 transition">
-                    <figure>
-                        <img src="{{ $fallback['img'] }}" alt="{{ $fallback['title'] }}" class="w-20 h-16 rounded object-cover">
-                    </figure>
-                    <div>
-                        <h3 class="font-semibold text-sm">{{ $fallback['title'] }}</h3>
-                        <p class="text-xs text-gray-300 mt-1">{{ $fallback['desc'] }}</p>
-                    </div>
-                </article>
+                <a href="{{ $fallback['link'] }}" class="block hover:bg-gray-800 transition">
+                    <article class="flex items-start gap-3 p-4">
+                        <figure>
+                            <img src="{{ $fallback['img'] }}" alt="{{ $fallback['title'] }}" class="w-20 h-16 rounded object-cover">
+                        </figure>
+                        <div>
+                            <h3 class="font-semibold text-sm hover:underline">{{ $fallback['title'] }}</h3>
+                            <p class="text-xs text-gray-300 mt-1">{{ $fallback['desc'] }}</p>
+                        </div>
+                    </article>
+                </a>
                 @endforeach
                 @endforelse
             </section>

@@ -28,7 +28,7 @@
             <h4 class="text-lg text-gray-600 mb-4">{{ $news->heading }}</h4>
             @endif
             <div class="text-gray-700 leading-relaxed prose max-w-none">
-                {!! nl2br(e($news->description)) !!}
+                {!! $news->description!!}
             </div>
 
             <!-- Article Footer -->

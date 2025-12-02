@@ -42,7 +42,9 @@
                     <div class="bg-white rounded-lg shadow hover:shadow-lg transition p-0">
                         <img src="{{ $item->image_url ?? ($item->image ? asset('storage/' . $item->image) : 'https://24hnews.via-theme.com/img/travel_800x400-image01.jpg') }}" alt="{{ $item->title }}" class="rounded-t-lg w-full h-48 object-cover" loading="lazy">
                         <div class="p-4">
-                            <h2 class="text-lg font-semibold text-red-600 hover:underline">{{ $item->title }}</h2>
+                            <a href="{{ route('details', $item->slug ?? $item->id) }}" class="hover:text-red-600">
+                                <h2 class="text-lg font-semibold text-red-600 hover:underline transition">{{ $item->title }}</h2>
+                            </a>
                             <p class="text-gray-700 text-sm mt-2">{{ Str::limit($item->description, 140) }}</p>
                         </div>
                     </div>
